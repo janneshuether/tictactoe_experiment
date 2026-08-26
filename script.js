@@ -7,6 +7,12 @@ const cells    = document.querySelectorAll('.cell');
 const status   = document.getElementById('status');
 const restartBtn     = document.getElementById('restart');
 
+
+const undoBtn = document.getElementById('undoBtn'); 
+const redoBtn = document.getElementById('redoBtn');
+let undoStack = [];
+let redoStack = [];
+
 let data = createInitialState();
 const board = document.getElementById('board');
 
@@ -29,6 +35,12 @@ function handleClick(e) {
 
   const nextBoard = applyMove(data.board, idx, data.current);
   if (!nextBoard) return;
+
+
+  undoStack = [JSON.parse(JSON.stringify(data))];
+  redoStack = [];
+
+
   data.board = nextBoard;
   render();
 
@@ -54,14 +66,67 @@ function handleClick(e) {
   setStatus(`Player ${data.current}'s turn`);
 }
 
+
+
+
+
+function undo() {
+  if (undoStack.length === 0) return; 
+
+  redoStack = [JSON.parse(JSON.stringify(data))];
+  data = undoStack.pop();
+
+  updateRedoUndo();
+}
+
+function redo() {
+  if (redoStack.length === 0) return; 
+
+  undoStack = [JSON.parse(JSON.stringify(data))];
+
+  data = redoStack.pop();
+
+  updateRedoUndo();
+}
+
+
+function updateRedoUndo() {
+  render();
+  cells.forEach(c => c.classList.remove('winning', 'placed')); 
+
+  if (data.gameOver) {
+    const result = check(data.board);
+    if (result && result.winner) {
+      result.combo.forEach(i => cells[i].classList.add('winning'));
+      setStatus(`Player ${result.winner} wins!`, 'win');
+    } else {
+      setStatus("It's a draw!", 'draw');
+    }
+  } else {
+    setStatus(`Player ${data.current}'s turn`);
+  }
+}
+
+
+
+
+
 function restartGame() {
   data = createInitialState();
+
+  undoStack = [];
+  redoStack = [];
+  cells.forEach(c => c.classList.remove('winning', 'placed'));
+
   render();
   setStatus(`Player ${data.current}'s turn`);
 }
 
 cells.forEach(cell => cell.addEventListener('click', handleClick));
 restartBtn.addEventListener('click', restartGame);
+
+undoBtn.addEventListener('click', undo);
+redoBtn.addEventListener('click', redo);
 
 // Initial render
 render();

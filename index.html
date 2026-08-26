@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tic-Tac-Toe</title>
   <link rel="stylesheet" href="style.css" />
+
   <style>
     .test-btn {
       position: absolute;
@@ -22,10 +23,51 @@
       background-color: #4CAF50;
     }
   </style>
+
+
+  <style>
+    .redo-btn {
+      position: relative;
+      background-color: #5bbd56;
+      color: white;
+      border: none;
+      padding: 20px 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .redo-btn:hover {
+      background-color: #4CAF50;
+    }
+  </style>
+
+  <style>
+    .undo-btn {
+      position: relative;
+      background-color: #5bbd56;
+      color: white;
+      border: none;
+      padding: 20px 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .undo-btn:hover {
+      background-color: #4CAF50;
+    }
+  </style>
+
 </head>
+
 <body>
   <div class="container">
     <button class="test-btn" onclick="window.open('tests.html', '_blank', 'width=800,height=600')">TEST</button>
+
+    <button class="redo-btn" id="redoBtn">REDO</button>
+    <button class="undo-btn" id="undoBtn">UNDO</button>
+    
+    
+    
     <h1>Tic-Tac-Toe</h1>
 
     <div class="status" id="status">Player X's turn</div>
@@ -45,6 +87,7 @@
     <div class="actions">
       <button class="btn" id="restart">New Game</button>
     </div>
+    
   </div>
 
   <script src="game.js"></script>

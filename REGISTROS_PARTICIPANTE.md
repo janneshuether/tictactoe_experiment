@@ -29,3 +29,6 @@ Caso utilize este espaço, organize o conteúdo da maneira que preferir.
 ---
 
 Registros
+
+
+I just made the redo and undo buttons through copying the existing btest button and modifying and for the undo and redo i just made variables to save the steps the participants are doing and than to use it in the undo and redo function. And than it was also nessecary to rerender the game so the updateredoundo function was nessecary also. 

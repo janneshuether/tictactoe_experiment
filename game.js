@@ -6,6 +6,10 @@ const WINNING_COMBOS = [
   [0, 4, 8], [2, 4, 6],            // diagonals
 ];
 
+
+
+
+
 /**
  * Returns the initial game state.
  */
@@ -25,6 +29,7 @@ function createInitialState() {
 function getNextPlayer(current) {
   return current === 'X' ? 'O' : 'X';
 }
+
 
 /**
  * Returns a new board with the move applied, or null if the move is invalid.
